@@ -25,6 +25,17 @@ k8s-debug-pods/
 │   │   │   └── Dockerfile
 │   │   └── 15/
 │   │       └── Dockerfile
+│   ├── python/                 # Python development tools
+│   │   ├── 3.11/
+│   │   │   └── Dockerfile
+│   │   ├── 3.12/
+│   │   │   └── Dockerfile
+│   │   ├── 3.13/
+│   │   │   └── Dockerfile
+│   │   ├── 3.14/
+│   │   │   └── Dockerfile
+│   │   └── 3.15/
+│   │       └── Dockerfile
 │   ├── redis/                  # Redis client tools (redis-cli)
 │   │   ├── 6.2/
 │   │   │   └── Dockerfile
@@ -51,6 +62,12 @@ k8s-debug-pods/
 │   │   ├── 14.yml
 │   │   ├── 15.yml
 │   │   └── percona-13.yml
+│   ├── python/
+│   │   ├── 3.11.yml
+│   │   ├── 3.12.yml
+│   │   ├── 3.13.yml
+│   │   ├── 3.14.yml
+│   │   └── 3.15.yml
 │   ├── redis/
 │   │   ├── 6.2.yml
 │   │   ├── 7.4.yml
@@ -452,6 +469,195 @@ pg_restore -h postgres-service.default.svc.cluster.local -U myuser -d mydb backu
 
 **Note:** This pod uses the Percona PostgreSQL Operator image, matching production infrastructure for Percona PostgreSQL deployments.
 
+### Python Debug
+
+Python development and debugging tools for working with Python applications. Available in all currently supported Python versions (3.10 reached end of life on 2026-10-01 and is not provided).
+
+#### python-3.11
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/python-3.11:latest`
+
+**Source:** `images/python/3.11/Dockerfile` (based on the official `python:3.11-slim` image)
+
+**Python Version:** 3.11.x
+
+**Installed Tools:**
+- `python` - Python interpreter (3.11.x)
+- `pip` - Python package manager
+- `venv` - Virtual environments (`python -m venv`)
+- `git` - Version control (for fetching dependencies)
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential` - C compiler and build tools (for native package builds)
+- Development libraries: `libssl-dev`, `libffi-dev`, `zlib1g-dev`
+
+**Usage:**
+```bash
+kubectl run python-3-11 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.11:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/python/3.11.yml
+kubectl exec -it python-debug-3.11-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto python/3.11
+```
+
+#### python-3.12
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/python-3.12:latest`
+
+**Source:** `images/python/3.12/Dockerfile` (based on the official `python:3.12-slim` image)
+
+**Python Version:** 3.12.x
+
+**Installed Tools:**
+- `python` - Python interpreter (3.12.x)
+- `pip` - Python package manager
+- `venv` - Virtual environments (`python -m venv`)
+- `git` - Version control (for fetching dependencies)
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential` - C compiler and build tools (for native package builds)
+- Development libraries: `libssl-dev`, `libffi-dev`, `zlib1g-dev`
+
+**Usage:**
+```bash
+kubectl run python-3-12 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.12:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/python/3.12.yml
+kubectl exec -it python-debug-3.12-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto python/3.12
+```
+
+#### python-3.13
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/python-3.13:latest`
+
+**Source:** `images/python/3.13/Dockerfile` (based on the official `python:3.13-slim` image)
+
+**Python Version:** 3.13.x
+
+**Installed Tools:**
+- `python` - Python interpreter (3.13.x)
+- `pip` - Python package manager
+- `venv` - Virtual environments (`python -m venv`)
+- `git` - Version control (for fetching dependencies)
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential` - C compiler and build tools (for native package builds)
+- Development libraries: `libssl-dev`, `libffi-dev`, `zlib1g-dev`
+
+**Usage:**
+```bash
+kubectl run python-3-13 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.13:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/python/3.13.yml
+kubectl exec -it python-debug-3.13-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto python/3.13
+```
+
+#### python-3.14
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/python-3.14:latest`
+
+**Source:** `images/python/3.14/Dockerfile` (based on the official `python:3.14-slim` image)
+
+**Python Version:** 3.14.x
+
+**Installed Tools:**
+- `python` - Python interpreter (3.14.x)
+- `pip` - Python package manager
+- `venv` - Virtual environments (`python -m venv`)
+- `git` - Version control (for fetching dependencies)
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential` - C compiler and build tools (for native package builds)
+- Development libraries: `libssl-dev`, `libffi-dev`, `zlib1g-dev`
+
+**Usage:**
+```bash
+kubectl run python-3-14 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.14:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/python/3.14.yml
+kubectl exec -it python-debug-3.14-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto python/3.14
+```
+
+#### python-3.15
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/python-3.15:latest`
+
+**Source:** `images/python/3.15/Dockerfile` (based on the official `python:3.15-slim` image)
+
+**Python Version:** 3.15.x
+
+**Installed Tools:**
+- `python` - Python interpreter (3.15.x)
+- `pip` - Python package manager
+- `venv` - Virtual environments (`python -m venv`)
+- `git` - Version control (for fetching dependencies)
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential` - C compiler and build tools (for native package builds)
+- Development libraries: `libssl-dev`, `libffi-dev`, `zlib1g-dev`
+
+**Usage:**
+```bash
+kubectl run python-3-15 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.15:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/python/3.15.yml
+kubectl exec -it python-debug-3.15-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto python/3.15
+```
+
 ### Redis Debug
 
 Redis client tools for debugging and troubleshooting Redis instances. These images are based on the official Redis images (so `redis-cli` matches the chosen version exactly) with the `redis-server` entrypoint removed. They contain client tools only; no Redis server is started.
@@ -822,6 +1028,11 @@ Example tests for mysql/8.0:
 - MySQL 8.0.x version verification
 - mysql, mysqldump, mysqladmin functionality
 - curl and wget availability
+
+Example tests for python/3.13:
+- Python 3.13.x version verification
+- python, pip, venv, git, gcc functionality
+- curl, wget and vim availability
 
 Example tests for redis/7.4:
 - redis-cli 7.4.x version verification

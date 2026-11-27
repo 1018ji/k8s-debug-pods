@@ -172,6 +172,93 @@ kubectl run postgresql-percona-13 \
 kubectl exec -it postgresql-percona-13 -- /bin/bash
 ```
 
+## Python
+
+### python-3.11
+
+```bash
+# 方式一：临时进入，退出后 Pod 自动删除
+kubectl run python-3-11 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.11:latest \
+  --restart=Never \
+  -- /bin/bash
+
+# 方式二：保留 Pod，再用 exec 进入
+kubectl run python-3-11 \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.11:latest \
+  --restart=Never \
+  -- sleep 3600
+kubectl exec -it python-3-11 -- /bin/bash
+```
+
+### python-3.12
+
+```bash
+# 方式一：临时进入，退出后 Pod 自动删除
+kubectl run python-3-12 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.12:latest \
+  --restart=Never \
+  -- /bin/bash
+
+# 方式二：保留 Pod，再用 exec 进入
+kubectl run python-3-12 \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.12:latest \
+  --restart=Never \
+  -- sleep 3600
+kubectl exec -it python-3-12 -- /bin/bash
+```
+
+### python-3.13
+
+```bash
+# 方式一：临时进入，退出后 Pod 自动删除
+kubectl run python-3-13 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.13:latest \
+  --restart=Never \
+  -- /bin/bash
+
+# 方式二：保留 Pod，再用 exec 进入
+kubectl run python-3-13 \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.13:latest \
+  --restart=Never \
+  -- sleep 3600
+kubectl exec -it python-3-13 -- /bin/bash
+```
+
+### python-3.14
+
+```bash
+# 方式一：临时进入，退出后 Pod 自动删除
+kubectl run python-3-14 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.14:latest \
+  --restart=Never \
+  -- /bin/bash
+
+# 方式二：保留 Pod，再用 exec 进入
+kubectl run python-3-14 \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.14:latest \
+  --restart=Never \
+  -- sleep 3600
+kubectl exec -it python-3-14 -- /bin/bash
+```
+
+### python-3.15
+
+```bash
+# 方式一：临时进入，退出后 Pod 自动删除
+kubectl run python-3-15 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.15:latest \
+  --restart=Never \
+  -- /bin/bash
+
+# 方式二：保留 Pod，再用 exec 进入
+kubectl run python-3-15 \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/python-3.15:latest \
+  --restart=Never \
+  -- sleep 3600
+kubectl exec -it python-3-15 -- /bin/bash
+```
+
 ## Redis
 
 ### redis-6.2

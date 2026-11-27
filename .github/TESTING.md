@@ -66,6 +66,18 @@ Tests Ruby development tools and verifies correct version:
 
 **Version Verification:** Tests ensure the correct major.minor version is installed (e.g., ruby/4.0 must have Ruby 4.0.x)
 
+### python/3.11 ... python/3.15
+
+Tests Python tools and verifies correct version:
+
+- `python` - Python interpreter (major.minor verified from the directory name)
+- `pip` - Package manager
+- `venv` - Virtual environments
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `gcc` - C compiler (for native package builds)
+
 ### mysql/8.0, mysql/8.4, mysql/9.7
 
 Tests MySQL client tools and verifies correct version:

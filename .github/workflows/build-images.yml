@@ -220,6 +220,41 @@ jobs:
               echo "✓ wget works"
               ;;
             
+            python/3.11|python/3.12|python/3.13|python/3.14|python/3.15)
+              echo ""
+              echo "=== Running Python Debug Tests ==="
+
+              PY_VERSION=$(docker run --rm "$IMAGE_TAG" python --version)
+              echo "✓ python works: $PY_VERSION"
+
+              # Verify correct major.minor version from the image directory name
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#python/}"
+              echo "$PY_VERSION" | grep -q "Python ${EXPECTED}\." || (echo "❌ Expected Python ${EXPECTED}.x, got: $PY_VERSION" && exit 1)
+              echo "✓ Python ${EXPECTED}.x version verified"
+
+              docker run --rm "$IMAGE_TAG" pip --version
+              echo "✓ pip works"
+
+              docker run --rm "$IMAGE_TAG" python -m venv --help > /dev/null
+              echo "✓ venv works"
+
+              docker run --rm "$IMAGE_TAG" git --version
+              echo "✓ git works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              docker run --rm "$IMAGE_TAG" vim --version | head -1
+              echo "✓ vim works"
+
+              docker run --rm "$IMAGE_TAG" bash -c "gcc --version"
+              echo "✓ gcc works (for native package builds)"
+              ;;
+
             ruby/3.3|ruby/3.4|ruby/4.0)
               echo ""
               echo "=== Running Ruby Debug Tests ==="
