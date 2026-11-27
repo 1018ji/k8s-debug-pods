@@ -799,7 +799,7 @@ When a Dockerfile is modified in the `images/` directory:
 3. **Runs comprehensive tests** to verify all tools work correctly
 4. Tags with multiple formats (latest, branch name, full git commit hash)
 5. Pushes to GitHub Container Registry (ghcr.io) only if tests pass
-6. Builds for linux/amd64 platform
+6. Pushes multi-arch images (linux/amd64 + linux/arm64)
 
 ### Automated Testing
 

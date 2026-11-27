@@ -1,18 +1,9 @@
-FROM mysql:8.0.46-debian@sha256:9382e4f6f7f013231049ab854de9d0810594d028f4237b67102acc7ade8e3a99
+FROM mysql:8.0.46-oracle@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
 
-RUN rm -f /etc/apt/sources.list.d/mysql.list && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-    ca-certificates \
-    procps \
+RUN microdnf install -y \
+    procps-ng \
     curl \
     wget && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/* \
-           /tmp/* \
-           /var/tmp/* \
-           /var/cache/debconf/* \
-           /var/lib/dpkg/status-old \
-           /var/cache/apt/*.bin
+    microdnf clean all
 
 CMD ["/bin/bash"]
