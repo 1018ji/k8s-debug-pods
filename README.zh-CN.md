@@ -11,21 +11,21 @@
 
 ## Network
 
-### network-debug
+### network
 
 ```bash
 # 方式一：临时进入，退出后 Pod 自动删除
-kubectl run network-debug --rm -it \
-  --image=ghcr.io/c-gerke/k8s-debug-pods/network-debug:latest \
+kubectl run network --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/network:latest \
   --restart=Never \
   -- /bin/bash
 
 # 方式二：保留 Pod，再用 exec 进入
-kubectl run network-debug \
-  --image=ghcr.io/c-gerke/k8s-debug-pods/network-debug:latest \
+kubectl run network \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/network:latest \
   --restart=Never \
   -- sleep 3600
-kubectl exec -it network-debug -- /bin/bash
+kubectl exec -it network -- /bin/bash
 ```
 
 ## MySQL

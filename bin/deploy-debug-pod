@@ -28,7 +28,7 @@ Usage: $(basename "$0") [OPTIONS] IMAGE_TYPE
 Deploy a Kubernetes debug pod with intelligent resource allocation.
 
 ARGUMENTS:
-    IMAGE_TYPE          Type of debug image to deploy (e.g., network/debug, mysql/8.0)
+    IMAGE_TYPE          Type of debug image to deploy (e.g., network, mysql/8.0)
 
 OPTIONS:
     -c, --context       Kubernetes context to use (default: current context)
@@ -43,8 +43,8 @@ OPTIONS:
     -h, --help          Show this help message
 
 EXAMPLES:
-    # Deploy network-debug pod in current context/namespace
-    $(basename "$0") network/debug
+    # Deploy network pod in current context/namespace
+    $(basename "$0") network
 
     # Deploy with specific context and namespace
     $(basename "$0") -c context1 -n namespace1 mysql/8.0
@@ -56,7 +56,7 @@ EXAMPLES:
     $(basename "$0") -m 512Mi ruby/3.4
 
     # Deploy with 4 hour TTL
-    $(basename "$0") --ttl 14400 network/debug
+    $(basename "$0") --ttl 14400 network
 
     # Deploy with no TTL (unlimited lifetime)
     $(basename "$0") --ttl 0 mysql/8.0
@@ -79,7 +79,7 @@ list_available_images() {
         echo "  - $pod_type"
     done | sort
     echo ""
-    echo "Note: Use the category/version format as IMAGE_TYPE (e.g., mysql/8.0, network/debug)"
+    echo "Note: Use the category/version format as IMAGE_TYPE (e.g., mysql/8.0, network)"
     exit 0
 }
 

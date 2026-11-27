@@ -4,11 +4,11 @@ metadata:
   name: network-debug-pod
   labels:
     app: debug-pod
-    type: network-debug
+    type: network
 spec:
   containers:
   - name: debug-container
-    image: ghcr.io/c-gerke/k8s-debug-pods/network-debug:latest
+    image: ghcr.io/c-gerke/k8s-debug-pods/network:latest
     imagePullPolicy: Always
     command: ['sleep', '3600']
     resources:

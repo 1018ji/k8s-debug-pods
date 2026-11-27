@@ -14,7 +14,7 @@ Tests run automatically on every pull request and push to main via GitHub Action
 
 ## Test Coverage by Image
 
-### network/debug
+### network
 
 Tests all network troubleshooting tools:
 

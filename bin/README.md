@@ -15,7 +15,7 @@ Deploy a debug pod with intelligent resource allocation based on namespace quota
 
 **Basic Usage:**
 ```bash
-./bin/deploy-debug-pod network/debug
+./bin/deploy-debug-pod network
 ```
 
 **With Context and Namespace:**
@@ -36,7 +36,7 @@ Deploy a debug pod with intelligent resource allocation based on namespace quota
 **Custom TTL (Time-to-Live):**
 ```bash
 # Deploy with 4 hour TTL
-./bin/deploy-debug-pod --ttl 14400 network/debug
+./bin/deploy-debug-pod --ttl 14400 network
 
 # Deploy with no TTL (unlimited lifetime)
 ./bin/deploy-debug-pod --ttl 0 mysql/8.0
@@ -44,12 +44,12 @@ Deploy a debug pod with intelligent resource allocation based on namespace quota
 
 **Force Recreation of Existing Pod:**
 ```bash
-./bin/deploy-debug-pod --force network/debug
+./bin/deploy-debug-pod --force network
 ```
 
 **Exec into Existing Pod (if exists):**
 ```bash
-./bin/deploy-debug-pod --auto network/debug
+./bin/deploy-debug-pod --auto network
 ```
 
 **List Available Pod Types:**
@@ -97,13 +97,13 @@ The deployment script intelligently calculates resource allocations:
 6. **Override**: Manual overrides with `-m` and `-e` flags
 
 Each pod type defines its own minimum resources in its manifest:
-- `network/debug`: 32Mi (lightweight debugging)
+- `network`: 32Mi (lightweight debugging)
 - `mysql/8.0`, `mysql/8.4`, `mysql/9.7`: 128Mi (database tools)
 - `postgresql/15`: 128Mi (database tools)
 - `redis/6.2`, `redis/7.4`, `redis/8.4`: 128Mi (redis-cli)
 - `ruby/3.3`, `ruby/3.4`, `ruby/4.0`: 128Mi (Rails debugging)
 
-**Example allocation with network/debug (32Mi minimum) and 2Gi namespace quota:**
+**Example allocation with network (32Mi minimum) and 2Gi namespace quota:**
 - Manifest minimum: 32Mi
 - Usable quota: 2Gi × 80% = 1.6Gi
 - Allocation: 32Mi → 96Mi → 160Mi → ... → 512Mi (capped at max)
@@ -140,7 +140,7 @@ When a pod reaches its deadline, Kubernetes marks it as `Failed` and it will be 
 **Examples:**
 ```bash
 # Default 2-hour TTL
-./bin/deploy-debug-pod network/debug
+./bin/deploy-debug-pod network
 
 # 1-hour TTL (3600 seconds)
 ./bin/deploy-debug-pod --ttl 3600 mysql/8.0
@@ -157,7 +157,7 @@ When a pod reaches its deadline, Kubernetes marks it as `Failed` and it will be 
 1. Create a new manifest in `pods/` organized by category:
 ```bash
 mkdir -p pods/redis
-cp pods/network/debug.yml pods/redis/7.0.yml
+cp pods/network.yml pods/redis/7.0.yml
 ```
 
 2. Customize the manifest (image, volumes, commands, etc.)
@@ -178,7 +178,7 @@ The script automatically:
 ### Quick Network Debugging
 ```bash
 # Deploy and exec in one command
-./bin/deploy-debug-pod --auto -n production network/debug
+./bin/deploy-debug-pod --auto -n production network
 ```
 
 ### Custom Resources for Large Namespace

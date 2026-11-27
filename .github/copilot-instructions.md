@@ -80,7 +80,7 @@ Every image is tested before being pushed to the registry to ensure quality and 
 **Image-specific test requirements**:
 
 ```bash
-# network/debug: Test all network tools
+# network: Test all network tools
 curl --version, wget --version, dig -v, nslookup, ping -V,
 netstat --version, ss --version, ip -V, nc, telnet
 
@@ -129,7 +129,7 @@ mkdir -p pods/redis
 
 3. Create pod manifest template in `pods/`:
 ```bash
-cp pods/network/debug.yml pods/redis/7.0.yml
+cp pods/network.yml pods/redis/7.0.yml
 # Edit to customize image, volumes, env vars, etc.
 ```
 
@@ -320,7 +320,7 @@ Deploys a debug pod using a template from `pods/<category>/<version>.yml`:
 ./bin/deploy-debug-pod -m 512Mi -e 512Mi ruby/3.4
 
 # Custom pod name
-./bin/deploy-debug-pod --name my-debug network/debug
+./bin/deploy-debug-pod --name my-debug network
 
 # List available pod types
 ./bin/deploy-debug-pod --list-images
@@ -444,7 +444,7 @@ Examples:
 - `ghcr.io/c-gerke/k8s-pods/postgresql-15:latest`
 - `ghcr.io/c-gerke/k8s-pods/ruby-3.4:latest`
 - `ghcr.io/c-gerke/k8s-pods/ruby-4.0:latest`
-- `ghcr.io/c-gerke/k8s-pods/network-debug:latest`
+- `ghcr.io/c-gerke/k8s-pods/network:latest`
 
 Keep names:
 - Lowercase with hyphens between category and version

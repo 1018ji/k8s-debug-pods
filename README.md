@@ -17,8 +17,7 @@ k8s-debug-pods/
 │   │   └── 9.7/
 │   │       └── Dockerfile
 │   ├── network/                # Network debugging tools
-│   │   └── debug/
-│   │       └── Dockerfile
+│   │   └── Dockerfile
 │   ├── postgresql/             # PostgreSQL client tools
 │   │   ├── 13/
 │   │   │   └── Dockerfile
@@ -46,8 +45,7 @@ k8s-debug-pods/
 │   │   ├── 8.4.yml
 │   │   ├── 9.7.yml
 │   │   └── percona-8.0.yml
-│   ├── network/
-│   │   └── debug.yml
+│   ├── network.yml
 │   ├── postgresql/
 │   │   ├── 13.yml
 │   │   ├── 14.yml
@@ -75,9 +73,9 @@ k8s-debug-pods/
 
 Network troubleshooting tools for diagnosing connectivity issues.
 
-**Image:** `ghcr.io/c-gerke/k8s-debug-pods/network-debug:latest`
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/network:latest`
 
-**Source:** `images/network/debug/Dockerfile`
+**Source:** `images/network/Dockerfile`
 
 **Installed Tools:**
 - `curl` - HTTP client
@@ -91,21 +89,21 @@ Network troubleshooting tools for diagnosing connectivity issues.
 
 **Usage:**
 ```bash
-kubectl run network-debug --rm -it \
-  --image=ghcr.io/c-gerke/k8s-debug-pods/network-debug:latest \
+kubectl run network --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/network:latest \
   --restart=Never \
   -- /bin/bash
 ```
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/network/debug.yml
+kubectl apply -f pods/network.yml
 kubectl exec -it network-debug-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto network/debug
+./bin/deploy-debug-pod --auto network
 ```
 
 ### MySQL Debug
@@ -684,7 +682,7 @@ For easier deployment with intelligent resource allocation, use the provided scr
 
 ```bash
 # Deploy to specific context and namespace
-./bin/deploy-debug-pod -c my-context -n my-namespace network/debug
+./bin/deploy-debug-pod -c my-context -n my-namespace network
 
 # Deploy and automatically exec into the pod
 ./bin/deploy-debug-pod --auto postgresql/15
@@ -852,9 +850,9 @@ Renovate automatically:
 To build and test images locally:
 
 ```bash
-cd images/network/debug
-docker build -t network-debug:local .
-docker run --rm -it network-debug:local
+cd images/network
+docker build -t network:local .
+docker run --rm -it network:local
 ```
 
 ## Contributing

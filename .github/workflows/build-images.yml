@@ -130,7 +130,7 @@ jobs:
           
           # Image-specific tests
           case "${{ matrix.image }}" in
-            network/debug)
+            network)
               echo ""
               echo "=== Running Network Debug Tests ==="
               docker run --rm "$IMAGE_TAG" curl --version
