@@ -12,7 +12,7 @@ k8s-debug-pods/
 │   │   │   └── Dockerfile
 │   │   ├── 8.4/
 │   │   │   └── Dockerfile
-│   │   └── 9.5.0/
+│   │   └── 9.7/
 │   │       └── Dockerfile
 │   ├── network/                # Network debugging tools
 │   │   └── debug/
@@ -42,7 +42,7 @@ k8s-debug-pods/
 │   ├── mysql/
 │   │   ├── 8.0.yml
 │   │   ├── 8.4.yml
-│   │   ├── 9.5.0.yml
+│   │   ├── 9.7.yml
 │   │   └── percona-8.0.yml
 │   ├── network/
 │   │   └── debug.yml
@@ -191,16 +191,16 @@ Or using the deployment script:
 ./bin/deploy-debug-pod --auto mysql/8.4
 ```
 
-#### MySQL 9.5.0
+#### MySQL 9.7
 
-**Image:** `ghcr.io/c-gerke/k8s-debug-pods/mysql-9.5.0:latest`
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/mysql-9.7:latest`
 
-**Source:** `images/mysql/9.5.0/Dockerfile`
+**Source:** `images/mysql/9.7/Dockerfile`
 
-**Client:** MySQL 9.5.0
+**Client:** MySQL 9.7
 
 **Installed Tools:**
-- `mysql` - MySQL client (9.5.0)
+- `mysql` - MySQL client (9.7)
 - `mysqldump` - Database backup utility
 - `mysqladmin` - Server administration utility
 - `curl` - HTTP client
@@ -208,21 +208,21 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run mysql-9.5.0 --rm -it \
-  --image=ghcr.io/c-gerke/k8s-debug-pods/mysql-9.5.0:latest \
+kubectl run mysql-9.7 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/mysql-9.7:latest \
   --restart=Never \
   -- /bin/bash
 ```
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/mysql/9.5.0.yml
-kubectl exec -it mysql-debug-9.5.0-pod -- /bin/bash
+kubectl apply -f pods/mysql/9.7.yml
+kubectl exec -it mysql-debug-9.7-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto mysql/9.5.0
+./bin/deploy-debug-pod --auto mysql/9.7
 ```
 
 Example connection to a MySQL database:
