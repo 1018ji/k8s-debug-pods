@@ -24,6 +24,13 @@ k8s-debug-pods/
 │   │   │   └── Dockerfile
 │   │   └── 15/
 │   │       └── Dockerfile
+│   ├── redis/                  # Redis client tools (redis-cli)
+│   │   ├── 6.2/
+│   │   │   └── Dockerfile
+│   │   ├── 7.4/
+│   │   │   └── Dockerfile
+│   │   └── 8.4/
+│   │       └── Dockerfile
 │   └── ruby/                   # Ruby development tools
 │       ├── 3.3/
 │       │   └── Dockerfile
@@ -44,6 +51,10 @@ k8s-debug-pods/
 │   │   ├── 14.yml
 │   │   ├── 15.yml
 │   │   └── percona-13.yml
+│   ├── redis/
+│   │   ├── 6.2.yml
+│   │   ├── 7.4.yml
+│   │   └── 8.4.yml
 │   └── ruby/
 │       ├── 3.3.yml
 │       ├── 3.4.yml
@@ -436,6 +447,123 @@ pg_restore -h postgres-service.default.svc.cluster.local -U myuser -d mydb backu
 
 **Note:** This pod uses the Percona PostgreSQL Operator image, matching production infrastructure for Percona PostgreSQL deployments.
 
+### Redis Debug
+
+Redis client tools for debugging and troubleshooting Redis instances. These images are based on the official Redis images (so `redis-cli` matches the chosen version exactly) with the `redis-server` entrypoint removed. They contain client tools only; no Redis server is started.
+
+**Tip:** `redis-cli` is backward compatible, so pick the version closest to your server (or the newest one) if there is no exact match.
+
+#### redis-6.2
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/redis-6.2:latest`
+
+**Source:** `images/redis/6.2/Dockerfile` (based on the official `redis:6.2-bookworm` image)
+
+**Client:** Redis 6.2.x
+
+**Installed Tools:**
+- `redis-cli` - Redis command line client (6.2.x)
+- `redis-benchmark` - Redis benchmarking utility
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run redis-6.2 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/redis-6.2:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/redis/6.2.yml
+kubectl exec -it redis-debug-6.2-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto redis/6.2
+```
+
+#### redis-7.4
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/redis-7.4:latest`
+
+**Source:** `images/redis/7.4/Dockerfile` (based on the official `redis:7.4-bookworm` image)
+
+**Client:** Redis 7.4.x
+
+**Installed Tools:**
+- `redis-cli` - Redis command line client (7.4.x)
+- `redis-benchmark` - Redis benchmarking utility
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run redis-7.4 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/redis-7.4:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/redis/7.4.yml
+kubectl exec -it redis-debug-7.4-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto redis/7.4
+```
+
+#### redis-8.4
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/redis-8.4:latest`
+
+**Source:** `images/redis/8.4/Dockerfile` (based on the official `redis:8.4-bookworm` image)
+
+**Client:** Redis 8.4.x
+
+**Installed Tools:**
+- `redis-cli` - Redis command line client (8.4.x)
+- `redis-benchmark` - Redis benchmarking utility
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run redis-8.4 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/redis-8.4:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/redis/8.4.yml
+kubectl exec -it redis-debug-8.4-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto redis/8.4
+```
+
+Example connection to a Redis instance:
+```bash
+# Inside the debug pod
+redis-cli -h redis-service.default.svc.cluster.local -p 6379
+
+# With password / TLS
+redis-cli -h redis-service.default.svc.cluster.local -a "$REDIS_PASSWORD"
+redis-cli -h redis-service.default.svc.cluster.local --tls
+
+# Quick checks
+redis-cli -h redis-service.default.svc.cluster.local ping
+redis-cli -h redis-service.default.svc.cluster.local info memory
+redis-cli -h redis-service.default.svc.cluster.local --bigkeys
+```
+
 ### Ruby Debug
 
 Ruby development and debugging tools for working with Ruby applications. Available in multiple Ruby versions.
@@ -689,6 +817,12 @@ Example tests for mysql/8.0:
 - MySQL 8.0.x version verification
 - mysql, mysqldump, mysqladmin functionality
 - curl and wget availability
+
+Example tests for redis/7.4:
+- redis-cli 7.4.x version verification
+- redis-cli, redis-benchmark functionality
+- curl and wget availability
+- redis-server entrypoint is overridden (bash starts)
 
 This testing framework enables safe auto-merging of dependency updates. See [.github/TESTING.md](.github/TESTING.md) for details.
 

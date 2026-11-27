@@ -296,6 +296,32 @@ jobs:
               fi
               ;;
             
+            redis/6.2|redis/7.4|redis/8.4)
+              echo ""
+              echo "=== Testing Redis Client Tools ==="
+
+              REDIS_VERSION=$(docker run --rm "$IMAGE_TAG" redis-cli --version)
+              echo "✓ redis-cli works: $REDIS_VERSION"
+
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#redis/}"
+              echo "$REDIS_VERSION" | grep -q "redis-cli ${EXPECTED}\." || (echo "❌ Expected redis-cli ${EXPECTED}.x, got: $REDIS_VERSION" && exit 1)
+              echo "✓ redis-cli ${EXPECTED}.x version verified"
+
+              docker run --rm "$IMAGE_TAG" redis-benchmark --version
+              echo "✓ redis-benchmark works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              # Make sure the redis-server entrypoint was overridden
+              docker run --rm "$IMAGE_TAG" bash -c "echo shell ok"
+              echo "✓ entrypoint overridden (bash runs)"
+              ;;
+
             *)
               echo ""
               echo "⚠️  No specific tests defined for ${{ matrix.image }}"

@@ -100,6 +100,7 @@ Each pod type defines its own minimum resources in its manifest:
 - `network/debug`: 32Mi (lightweight debugging)
 - `mysql/8.0`, `mysql/8.4`, `mysql/9.5.0`: 128Mi (database tools)
 - `postgresql/15`: 128Mi (database tools)
+- `redis/6.2`, `redis/7.4`, `redis/8.4`: 128Mi (redis-cli)
 - `ruby/3.3`, `ruby/3.4`, `ruby/4.0`: 128Mi (Rails debugging)
 
 **Example allocation with network/debug (32Mi minimum) and 2Gi namespace quota:**
