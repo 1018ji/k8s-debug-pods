@@ -29,6 +29,11 @@ Tests all network troubleshooting tools:
 - `ip` - Network interface management
 - `nc` (netcat) - Network utility
 - `telnet` - TCP connection testing
+- `openssl` - TLS/certificate inspection
+- `jq` - JSON processor
+- `traceroute` - Network path tracing
+- `socat` - Socket relay
+- `lsof` - List open files and ports
 
 ### postgresql/13, postgresql/14, postgresql/15
 

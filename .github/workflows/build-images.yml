@@ -162,6 +162,21 @@ jobs:
               
               docker run --rm "$IMAGE_TAG" telnet --help 2>&1 | head -1
               echo "✓ telnet works"
+
+              docker run --rm "$IMAGE_TAG" openssl version
+              echo "✓ openssl works"
+
+              docker run --rm "$IMAGE_TAG" jq --version
+              echo "✓ jq works"
+
+              docker run --rm "$IMAGE_TAG" traceroute --version 2>&1 | head -1
+              echo "✓ traceroute works"
+
+              docker run --rm "$IMAGE_TAG" socat -V | head -2
+              echo "✓ socat works"
+
+              docker run --rm "$IMAGE_TAG" lsof -v 2>&1 | head -2
+              echo "✓ lsof works"
               ;;
             
             postgresql/13|postgresql/14|postgresql/15)

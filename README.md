@@ -86,6 +86,11 @@ Network troubleshooting tools for diagnosing connectivity issues.
 - `ip` / `ifconfig` - Network interface configuration
 - `telnet` - TCP connection testing
 - `netcat` - Network utility
+- `openssl` - TLS/certificate inspection (`openssl s_client`)
+- `jq` - JSON processor
+- `traceroute` - Network path tracing
+- `socat` - Multipurpose socket relay (TCP/UDP testing, port forwarding)
+- `lsof` - List open files and ports
 
 **Usage:**
 ```bash

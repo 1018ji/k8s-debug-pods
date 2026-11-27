@@ -82,7 +82,7 @@ Every image is tested before being pushed to the registry to ensure quality and 
 ```bash
 # network: Test all network tools
 curl --version, wget --version, dig -v, nslookup, ping -V,
-netstat --version, ss --version, ip -V, nc, telnet
+netstat --version, ss --version, ip -V, nc, telnet, openssl version, jq --version, traceroute --version, socat -V, lsof -v
 
 # postgresql/13, postgresql/14, postgresql/15: Test PostgreSQL tools + version verification
 psql --version (verify 13.x/14.x/15.x), pg_dump, pg_restore,
@@ -422,6 +422,11 @@ kubectl delete pod <pod-name>
 - `iproute2` - ip, ss
 - `telnet` - TCP testing
 - `netcat-traditional` - nc utility
+- `openssl` - TLS/certificate inspection
+- `jq` - JSON processor
+- `traceroute` - Network path tracing
+- `socat` - Socket relay
+- `lsof` - List open files and ports
 
 ### System Tools
 - `procps` - ps, top, watch

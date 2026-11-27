@@ -11,7 +11,12 @@ RUN apt-get update && \
     net-tools \
     iproute2 \
     telnet \
-    netcat-traditional && \
+    netcat-traditional \
+    openssl \
+    jq \
+    traceroute \
+    socat \
+    lsof && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* \
            /tmp/* \
