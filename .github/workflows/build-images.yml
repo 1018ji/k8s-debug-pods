@@ -220,6 +220,136 @@ jobs:
               echo "✓ wget works"
               ;;
             
+            java/8|java/11|java/17|java/21|java/25)
+              echo ""
+              echo "=== Running Java Debug Tests ==="
+
+              JAVA_VERSION=$(docker run --rm "$IMAGE_TAG" java -version 2>&1 | head -1)
+              echo "✓ java works: $JAVA_VERSION"
+
+              # Verify the expected major version (Java 8 reports itself as 1.8)
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#java/}"
+              if [[ "$EXPECTED" == "8" ]]; then
+                PATTERN='"1\.8\.'
+              else
+                PATTERN="\"${EXPECTED}[.\"]"
+              fi
+              echo "$JAVA_VERSION" | grep -q "$PATTERN" || (echo "❌ Expected Java ${EXPECTED}, got: $JAVA_VERSION" && exit 1)
+              echo "✓ Java ${EXPECTED} version verified"
+
+              docker run --rm "$IMAGE_TAG" javac -version
+              echo "✓ javac works"
+
+              docker run --rm "$IMAGE_TAG" bash -c "command -v jcmd jstack jmap"
+              echo "✓ jcmd, jstack, jmap available"
+
+              docker run --rm "$IMAGE_TAG" git --version
+              echo "✓ git works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              docker run --rm "$IMAGE_TAG" vim --version | head -1
+              echo "✓ vim works"
+              ;;
+
+            node/22|node/24|node/26)
+              echo ""
+              echo "=== Running Node.js Debug Tests ==="
+
+              NODE_VERSION=$(docker run --rm "$IMAGE_TAG" node --version)
+              echo "✓ node works: $NODE_VERSION"
+
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#node/}"
+              echo "$NODE_VERSION" | grep -q "^v${EXPECTED}\." || (echo "❌ Expected Node ${EXPECTED}.x, got: $NODE_VERSION" && exit 1)
+              echo "✓ Node ${EXPECTED}.x version verified"
+
+              docker run --rm "$IMAGE_TAG" npm --version
+              echo "✓ npm works"
+
+              docker run --rm "$IMAGE_TAG" git --version
+              echo "✓ git works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              docker run --rm "$IMAGE_TAG" vim --version | head -1
+              echo "✓ vim works"
+
+              docker run --rm "$IMAGE_TAG" bash -c "gcc --version"
+              echo "✓ gcc works (for native addons)"
+              ;;
+
+            mongodb/7.0|mongodb/8.0|mongodb/9.0)
+              echo ""
+              echo "=== Running MongoDB Client Tests ==="
+
+              # mongosh has its own version number, so verify the server major.minor via mongod
+              MONGO_VERSION=$(docker run --rm "$IMAGE_TAG" mongod --version | head -1)
+              echo "✓ mongod binary: $MONGO_VERSION"
+
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#mongodb/}"
+              echo "$MONGO_VERSION" | grep -q "v${EXPECTED}\." || (echo "❌ Expected MongoDB ${EXPECTED}.x, got: $MONGO_VERSION" && exit 1)
+              echo "✓ MongoDB ${EXPECTED}.x version verified"
+
+              docker run --rm "$IMAGE_TAG" mongosh --version
+              echo "✓ mongosh works"
+
+              docker run --rm "$IMAGE_TAG" mongodump --version
+              echo "✓ mongodump works"
+
+              docker run --rm "$IMAGE_TAG" mongorestore --version
+              echo "✓ mongorestore works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              # Make sure the mongod entrypoint was overridden
+              docker run --rm "$IMAGE_TAG" bash -c "echo shell ok"
+              echo "✓ entrypoint overridden (bash runs)"
+              ;;
+
+            kafka/3.9|kafka/4.1|kafka/4.4)
+              echo ""
+              echo "=== Running Kafka Client Tests ==="
+
+              KAFKA_VERSION=$(docker run --rm "$IMAGE_TAG" kafka-topics.sh --version 2>&1 | tail -1)
+              echo "✓ kafka-topics.sh works: $KAFKA_VERSION"
+
+              EXPECTED="${{ matrix.image }}"
+              EXPECTED="${EXPECTED#kafka/}"
+              echo "$KAFKA_VERSION" | grep -q "^${EXPECTED}\." || (echo "❌ Expected Kafka ${EXPECTED}.x, got: $KAFKA_VERSION" && exit 1)
+              echo "✓ Kafka ${EXPECTED}.x version verified"
+
+              docker run --rm "$IMAGE_TAG" bash -c "command -v kafka-console-consumer.sh kafka-console-producer.sh kafka-consumer-groups.sh"
+              echo "✓ console consumer/producer and consumer-groups scripts available"
+
+              docker run --rm "$IMAGE_TAG" kcat -V
+              echo "✓ kcat works"
+
+              docker run --rm "$IMAGE_TAG" curl --version
+              echo "✓ curl works"
+
+              docker run --rm "$IMAGE_TAG" wget --version
+              echo "✓ wget works"
+
+              # Make sure the kafka-server entrypoint was overridden
+              docker run --rm "$IMAGE_TAG" bash -c "echo shell ok"
+              echo "✓ entrypoint overridden (bash runs)"
+              ;;
+
             python/3.11|python/3.12|python/3.13|python/3.14|python/3.15)
               echo ""
               echo "=== Running Python Debug Tests ==="

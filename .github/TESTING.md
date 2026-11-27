@@ -66,6 +66,36 @@ Tests Ruby development tools and verifies correct version:
 
 **Version Verification:** Tests ensure the correct major.minor version is installed (e.g., ruby/4.0 must have Ruby 4.0.x)
 
+### java/8, java/11, java/17, java/21, java/25
+
+Tests the JDK and verifies the Java major version:
+
+- `java` - Runtime (version verified; Java 8 reports 1.8)
+- `javac` - Compiler
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics
+- `git`, `curl`, `wget`, `vim`
+
+### node/22, node/24, node/26
+
+Tests Node.js and verifies the major version (`node`, `npm`, `git`, `curl`, `wget`, `vim`, `gcc`).
+
+### mongodb/7.0, mongodb/8.0, mongodb/9.0
+
+Tests MongoDB client tools. The server major.minor is verified via `mongod --version` (mongosh has its own version number):
+
+- `mongosh`, `mongodump`, `mongorestore`
+- `curl`, `wget`
+- The `mongod` entrypoint is overridden (bash starts)
+
+### kafka/3.9, kafka/4.1, kafka/4.4
+
+Tests Kafka client tools and verifies the major.minor version via `kafka-topics.sh --version`:
+
+- Kafka CLI scripts (`kafka-topics.sh`, console consumer/producer, consumer groups)
+- `kcat`
+- `curl`, `wget`
+- The kafka-server entrypoint is overridden (bash starts)
+
 ### python/3.11 ... python/3.15
 
 Tests Python tools and verifies correct version:

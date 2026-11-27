@@ -101,6 +101,10 @@ Each pod type defines its own minimum resources in its manifest:
 - `mysql/8.0`, `mysql/8.4`, `mysql/9.7`: 128Mi (database tools)
 - `postgresql/15`: 128Mi (database tools)
 - `redis/6.2`, `redis/7.4`, `redis/8.4`: 128Mi (redis-cli)
+- `java/8` ... `java/25`: 256Mi (JVM diagnostics)
+- `kafka/3.9`, `kafka/4.1`, `kafka/4.4`: 128Mi (Kafka CLI, kcat)
+- `mongodb/7.0`, `mongodb/8.0`, `mongodb/9.0`: 128Mi (mongosh)
+- `node/22`, `node/24`, `node/26`: 128Mi (Node.js debugging)
 - `python/3.11` ... `python/3.15`: 128Mi (Python debugging)
 - `ruby/3.3`, `ruby/3.4`, `ruby/4.0`: 128Mi (Rails debugging)
 

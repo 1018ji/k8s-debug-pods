@@ -4,11 +4,53 @@ English | [简体中文](README.zh-CN.md)
 
 A collection of purpose-built container images and Kubernetes manifests for debugging and troubleshooting applications running in Kubernetes clusters.
 
+## Available Images
+
+| Category | Versions | Image |
+|---|---|---|
+| Network | - | `network` |
+| Java (JDK) | 8, 11, 17, 21, 25 | `java-<version>` |
+| Kafka | 3.9, 4.1, 4.4 | `kafka-<version>` |
+| MongoDB | 7.0, 8.0, 9.0 | `mongodb-<version>` |
+| MySQL | 8.0, 8.4, 9.7 (+ Percona 8.0) | `mysql-<version>` |
+| Node.js | 22, 24, 26 | `node-<version>` |
+| PostgreSQL | 13, 14, 15 (+ Percona 13) | `postgresql-<version>` |
+| Python | 3.11, 3.12, 3.13, 3.14, 3.15 | `python-<version>` |
+| Redis | 6.2, 7.4, 8.4 | `redis-<version>` |
+| Ruby | 3.3, 3.4, 4.0 | `ruby-<version>` |
+
+Images are published to `ghcr.io/<owner>/k8s-debug-pods/<image>:latest` for `linux/amd64` and `linux/arm64`. The pod name used with `kubectl run` replaces the `.` in the version with `-` (e.g. `mysql-8-0`), because the name is also used as the container name.
+
 ## Repository Structure
 
 ```
 k8s-debug-pods/
 ├── images/                     # Container image definitions
+│   ├── java/                   # Java (JDK) tools
+│   │   ├── 8/
+│   │   │   └── Dockerfile
+│   │   ├── 11/
+│   │   │   └── Dockerfile
+│   │   ├── 17/
+│   │   │   └── Dockerfile
+│   │   ├── 21/
+│   │   │   └── Dockerfile
+│   │   └── 25/
+│   │       └── Dockerfile
+│   ├── kafka/                  # Kafka client tools
+│   │   ├── 3.9/
+│   │   │   └── Dockerfile
+│   │   ├── 4.1/
+│   │   │   └── Dockerfile
+│   │   └── 4.4/
+│   │       └── Dockerfile
+│   ├── mongodb/                # MongoDB client tools
+│   │   ├── 7.0/
+│   │   │   └── Dockerfile
+│   │   ├── 8.0/
+│   │   │   └── Dockerfile
+│   │   └── 9.0/
+│   │       └── Dockerfile
 │   ├── mysql/                  # MySQL client tools
 │   │   ├── 8.0/
 │   │   │   └── Dockerfile
@@ -18,6 +60,13 @@ k8s-debug-pods/
 │   │       └── Dockerfile
 │   ├── network/                # Network debugging tools
 │   │   └── Dockerfile
+│   ├── node/                   # Node.js development tools
+│   │   ├── 22/
+│   │   │   └── Dockerfile
+│   │   ├── 24/
+│   │   │   └── Dockerfile
+│   │   └── 26/
+│   │       └── Dockerfile
 │   ├── postgresql/             # PostgreSQL client tools
 │   │   ├── 13/
 │   │   │   └── Dockerfile
@@ -51,12 +100,30 @@ k8s-debug-pods/
 │       └── 4.0/
 │           └── Dockerfile
 ├── pods/                       # Kubernetes pod manifests
+│   ├── java/
+│   │   ├── 8.yml
+│   │   ├── 11.yml
+│   │   ├── 17.yml
+│   │   ├── 21.yml
+│   │   └── 25.yml
+│   ├── kafka/
+│   │   ├── 3.9.yml
+│   │   ├── 4.1.yml
+│   │   └── 4.4.yml
+│   ├── mongodb/
+│   │   ├── 7.0.yml
+│   │   ├── 8.0.yml
+│   │   └── 9.0.yml
 │   ├── mysql/
 │   │   ├── 8.0.yml
 │   │   ├── 8.4.yml
 │   │   ├── 9.7.yml
 │   │   └── percona-8.0.yml
 │   ├── network.yml
+│   ├── node/
+│   │   ├── 22.yml
+│   │   ├── 24.yml
+│   │   └── 26.yml
 │   ├── postgresql/
 │   │   ├── 13.yml
 │   │   ├── 14.yml
@@ -468,6 +535,489 @@ pg_restore -h postgres-service.default.svc.cluster.local -U myuser -d mydb backu
 ```
 
 **Note:** This pod uses the Percona PostgreSQL Operator image, matching production infrastructure for Percona PostgreSQL deployments.
+
+### Java Debug
+
+Java (JDK) tools for debugging JVM applications, including thread and heap diagnostics. Available in all LTS versions still in common use (8, 11, 17, 21, 25). Based on the official Eclipse Temurin images.
+
+#### java-8
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/java-8:latest`
+
+**Source:** `images/java/8/Dockerfile` (based on the official `eclipse-temurin:8-jdk` image)
+
+**Java Version:** 8.x
+
+**Installed Tools:**
+- `java` / `javac` - Java runtime and compiler (JDK 8)
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics (thread dumps, heap dumps)
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+
+**Usage:**
+```bash
+kubectl run java-8 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/java-8:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/java/8.yml
+kubectl exec -it java-debug-8-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto java/8
+```
+
+#### java-11
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/java-11:latest`
+
+**Source:** `images/java/11/Dockerfile` (based on the official `eclipse-temurin:11-jdk` image)
+
+**Java Version:** 11.x
+
+**Installed Tools:**
+- `java` / `javac` - Java runtime and compiler (JDK 11)
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics (thread dumps, heap dumps)
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+
+**Usage:**
+```bash
+kubectl run java-11 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/java-11:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/java/11.yml
+kubectl exec -it java-debug-11-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto java/11
+```
+
+#### java-17
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/java-17:latest`
+
+**Source:** `images/java/17/Dockerfile` (based on the official `eclipse-temurin:17-jdk` image)
+
+**Java Version:** 17.x
+
+**Installed Tools:**
+- `java` / `javac` - Java runtime and compiler (JDK 17)
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics (thread dumps, heap dumps)
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+
+**Usage:**
+```bash
+kubectl run java-17 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/java-17:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/java/17.yml
+kubectl exec -it java-debug-17-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto java/17
+```
+
+#### java-21
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/java-21:latest`
+
+**Source:** `images/java/21/Dockerfile` (based on the official `eclipse-temurin:21-jdk` image)
+
+**Java Version:** 21.x
+
+**Installed Tools:**
+- `java` / `javac` - Java runtime and compiler (JDK 21)
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics (thread dumps, heap dumps)
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+
+**Usage:**
+```bash
+kubectl run java-21 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/java-21:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/java/21.yml
+kubectl exec -it java-debug-21-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto java/21
+```
+
+#### java-25
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/java-25:latest`
+
+**Source:** `images/java/25/Dockerfile` (based on the official `eclipse-temurin:25-jdk` image)
+
+**Java Version:** 25.x
+
+**Installed Tools:**
+- `java` / `javac` - Java runtime and compiler (JDK 25)
+- `jcmd`, `jstack`, `jmap` - JVM diagnostics (thread dumps, heap dumps)
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+
+**Usage:**
+```bash
+kubectl run java-25 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/java-25:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/java/25.yml
+kubectl exec -it java-debug-25-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto java/25
+```
+
+### Kafka Debug
+
+Kafka client tools for inspecting topics, consumer groups and lag. Based on the official `apache/kafka` images (Alpine) with the server entrypoint removed; no broker is started. The Kafka CLI scripts are on `PATH`.
+
+#### kafka-3.9
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/kafka-3.9:latest`
+
+**Source:** `images/kafka/3.9/Dockerfile` (based on the official `apache/kafka` image)
+
+**Kafka Version:** 3.9.x
+
+**Installed Tools:**
+- `kafka-topics.sh`, `kafka-console-consumer.sh`, `kafka-console-producer.sh`, `kafka-consumer-groups.sh`, ... - Official Kafka CLI scripts (on `PATH`)
+- `kcat` - Lightweight Kafka producer/consumer
+- `bash`, `curl` / `wget`
+
+**Usage:**
+```bash
+kubectl run kafka-3-9 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/kafka-3.9:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/kafka/3.9.yml
+kubectl exec -it kafka-debug-3.9-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto kafka/3.9
+```
+
+#### kafka-4.1
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/kafka-4.1:latest`
+
+**Source:** `images/kafka/4.1/Dockerfile` (based on the official `apache/kafka` image)
+
+**Kafka Version:** 4.1.x
+
+**Installed Tools:**
+- `kafka-topics.sh`, `kafka-console-consumer.sh`, `kafka-console-producer.sh`, `kafka-consumer-groups.sh`, ... - Official Kafka CLI scripts (on `PATH`)
+- `kcat` - Lightweight Kafka producer/consumer
+- `bash`, `curl` / `wget`
+
+**Usage:**
+```bash
+kubectl run kafka-4-1 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/kafka-4.1:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/kafka/4.1.yml
+kubectl exec -it kafka-debug-4.1-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto kafka/4.1
+```
+
+#### kafka-4.4
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/kafka-4.4:latest`
+
+**Source:** `images/kafka/4.4/Dockerfile` (based on the official `apache/kafka` image)
+
+**Kafka Version:** 4.4.x
+
+**Installed Tools:**
+- `kafka-topics.sh`, `kafka-console-consumer.sh`, `kafka-console-producer.sh`, `kafka-consumer-groups.sh`, ... - Official Kafka CLI scripts (on `PATH`)
+- `kcat` - Lightweight Kafka producer/consumer
+- `bash`, `curl` / `wget`
+
+**Usage:**
+```bash
+kubectl run kafka-4-4 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/kafka-4.4:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/kafka/4.4.yml
+kubectl exec -it kafka-debug-4.4-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto kafka/4.4
+```
+
+### MongoDB Debug
+
+MongoDB client tools. Based on the official `mongo` images with the `mongod` entrypoint removed; no server is started.
+
+#### mongodb-7.0
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/mongodb-7.0:latest`
+
+**Source:** `images/mongodb/7.0/Dockerfile` (based on the official `mongo:7.0` image)
+
+**MongoDB Version:** 7.0.x
+
+**Installed Tools:**
+- `mongosh` - MongoDB Shell
+- `mongodump` / `mongorestore` - Backup and restore utilities
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run mongodb-7-0 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/mongodb-7.0:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/mongodb/7.0.yml
+kubectl exec -it mongodb-debug-7.0-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto mongodb/7.0
+```
+
+#### mongodb-8.0
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/mongodb-8.0:latest`
+
+**Source:** `images/mongodb/8.0/Dockerfile` (based on the official `mongo:8.0` image)
+
+**MongoDB Version:** 8.0.x
+
+**Installed Tools:**
+- `mongosh` - MongoDB Shell
+- `mongodump` / `mongorestore` - Backup and restore utilities
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run mongodb-8-0 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/mongodb-8.0:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/mongodb/8.0.yml
+kubectl exec -it mongodb-debug-8.0-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto mongodb/8.0
+```
+
+#### mongodb-9.0
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/mongodb-9.0:latest`
+
+**Source:** `images/mongodb/9.0/Dockerfile` (based on the official `mongo:9.0` image)
+
+**MongoDB Version:** 9.0.x
+
+**Installed Tools:**
+- `mongosh` - MongoDB Shell
+- `mongodump` / `mongorestore` - Backup and restore utilities
+- `curl` / `wget` - HTTP clients
+
+**Usage:**
+```bash
+kubectl run mongodb-9-0 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/mongodb-9.0:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/mongodb/9.0.yml
+kubectl exec -it mongodb-debug-9.0-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto mongodb/9.0
+```
+
+### Node.js Debug
+
+Node.js development and debugging tools. Available in the currently supported LTS versions.
+
+#### node-22
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/node-22:latest`
+
+**Source:** `images/node/22/Dockerfile` (based on the official `node:22-slim` image)
+
+**Node.js Version:** 22.x
+
+**Installed Tools:**
+- `node` - Node.js runtime (22.x)
+- `npm` - Package manager
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential`, `python3` - Build tools (for native addons / node-gyp)
+
+**Usage:**
+```bash
+kubectl run node-22 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/node-22:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/node/22.yml
+kubectl exec -it node-debug-22-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto node/22
+```
+
+#### node-24
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/node-24:latest`
+
+**Source:** `images/node/24/Dockerfile` (based on the official `node:24-slim` image)
+
+**Node.js Version:** 24.x
+
+**Installed Tools:**
+- `node` - Node.js runtime (24.x)
+- `npm` - Package manager
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential`, `python3` - Build tools (for native addons / node-gyp)
+
+**Usage:**
+```bash
+kubectl run node-24 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/node-24:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/node/24.yml
+kubectl exec -it node-debug-24-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto node/24
+```
+
+#### node-26
+
+**Image:** `ghcr.io/c-gerke/k8s-debug-pods/node-26:latest`
+
+**Source:** `images/node/26/Dockerfile` (based on the official `node:26-slim` image)
+
+**Node.js Version:** 26.x
+
+**Installed Tools:**
+- `node` - Node.js runtime (26.x)
+- `npm` - Package manager
+- `git` - Version control
+- `curl` / `wget` - HTTP clients
+- `vim` - Text editor
+- `build-essential`, `python3` - Build tools (for native addons / node-gyp)
+
+**Usage:**
+```bash
+kubectl run node-26 --rm -it \
+  --image=ghcr.io/c-gerke/k8s-debug-pods/node-26:latest \
+  --restart=Never \
+  -- /bin/bash
+```
+
+Or apply the pod manifest directly:
+```bash
+kubectl apply -f pods/node/26.yml
+kubectl exec -it node-debug-26-pod -- /bin/bash
+```
+
+Or using the deployment script:
+```bash
+./bin/deploy-debug-pod --auto node/26
+```
 
 ### Python Debug
 
@@ -1028,6 +1578,16 @@ Example tests for mysql/8.0:
 - MySQL 8.0.x version verification
 - mysql, mysqldump, mysqladmin functionality
 - curl and wget availability
+
+Example tests for java/21:
+- Java 21 version verification
+- java, javac, jcmd, jstack, jmap availability
+- git, curl, wget and vim availability
+
+Example tests for kafka/4.4:
+- Kafka 4.4.x version verification
+- Kafka CLI scripts and kcat functionality
+- kafka-server entrypoint is overridden (bash starts)
 
 Example tests for python/3.13:
 - Python 3.13.x version verification
