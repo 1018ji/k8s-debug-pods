@@ -1,3 +1,5 @@
+English | [简体中文](README.zh-CN.md)
+
 # Kubernetes debugging pods
 
 A collection of purpose-built container images and Kubernetes manifests for debugging and troubleshooting applications running in Kubernetes clusters.
@@ -118,10 +120,10 @@ MySQL database client tools for debugging and troubleshooting MySQL databases. T
 
 **Source:** `images/mysql/8.0/Dockerfile`
 
-**Client:** MySQL 8.0.43
+**Client:** MySQL 8.0.46
 
 **Installed Tools:**
-- `mysql` - MySQL client (8.0.43)
+- `mysql` - MySQL client (8.0.46)
 - `mysqldump` - Database backup utility
 - `mysqladmin` - Server administration utility
 - `curl` - HTTP client
@@ -129,7 +131,7 @@ MySQL database client tools for debugging and troubleshooting MySQL databases. T
 
 **Usage:**
 ```bash
-kubectl run mysql-8.0 --rm -it \
+kubectl run mysql-8-0 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/mysql-8.0:latest \
   --restart=Never \
   -- /bin/bash
@@ -161,10 +163,10 @@ mysqldump -h mysql-service.default.svc.cluster.local -u root -p mydb > backup.sq
 
 **Source:** `images/mysql/8.4/Dockerfile`
 
-**Client:** MySQL 8.4.5
+**Client:** MySQL 8.4.13
 
 **Installed Tools:**
-- `mysql` - MySQL client (8.4.5)
+- `mysql` - MySQL client (8.4.13)
 - `mysqldump` - Database backup utility
 - `mysqladmin` - Server administration utility
 - `curl` - HTTP client
@@ -174,7 +176,7 @@ mysqldump -h mysql-service.default.svc.cluster.local -u root -p mydb > backup.sq
 
 **Usage:**
 ```bash
-kubectl run mysql-8.4 --rm -it \
+kubectl run mysql-8-4 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/mysql-8.4:latest \
   --restart=Never \
   -- /bin/bash
@@ -197,10 +199,10 @@ Or using the deployment script:
 
 **Source:** `images/mysql/9.7/Dockerfile`
 
-**Client:** MySQL 9.7
+**Client:** MySQL 9.7.4
 
 **Installed Tools:**
-- `mysql` - MySQL client (9.7)
+- `mysql` - MySQL client (9.7.4)
 - `mysqldump` - Database backup utility
 - `mysqladmin` - Server administration utility
 - `curl` - HTTP client
@@ -208,7 +210,7 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run mysql-9.7 --rm -it \
+kubectl run mysql-9-7 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/mysql-9.7:latest \
   --restart=Never \
   -- /bin/bash
@@ -304,13 +306,13 @@ kubectl run postgresql-13 --rm -it \
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/postgresql-13.yml
-kubectl exec -it postgresql-13-pod -- /bin/bash
+kubectl apply -f pods/postgresql/13.yml
+kubectl exec -it postgresql-debug-13-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto postgresql-13
+./bin/deploy-debug-pod --auto postgresql/13
 ```
 
 Example connection to a PostgreSQL database:
@@ -354,13 +356,13 @@ kubectl run postgresql-14 --rm -it \
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/postgresql-14.yml
-kubectl exec -it postgresql-14-pod -- /bin/bash
+kubectl apply -f pods/postgresql/14.yml
+kubectl exec -it postgresql-debug-14-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto postgresql-14
+./bin/deploy-debug-pod --auto postgresql/14
 ```
 
 #### postgresql-15
@@ -389,13 +391,13 @@ kubectl run postgresql-15 --rm -it \
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/postgresql-15.yml
-kubectl exec -it postgresql-15-pod -- /bin/bash
+kubectl apply -f pods/postgresql/15.yml
+kubectl exec -it postgresql-debug-15-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto postgresql-15
+./bin/deploy-debug-pod --auto postgresql/15
 ```
 
 #### PostgreSQL Percona 13
@@ -468,7 +470,7 @@ Redis client tools for debugging and troubleshooting Redis instances. These imag
 
 **Usage:**
 ```bash
-kubectl run redis-6.2 --rm -it \
+kubectl run redis-6-2 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/redis-6.2:latest \
   --restart=Never \
   -- /bin/bash
@@ -500,7 +502,7 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run redis-7.4 --rm -it \
+kubectl run redis-7-4 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/redis-7.4:latest \
   --restart=Never \
   -- /bin/bash
@@ -532,7 +534,7 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run redis-8.4 --rm -it \
+kubectl run redis-8-4 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/redis-8.4:latest \
   --restart=Never \
   -- /bin/bash
@@ -572,10 +574,10 @@ Ruby development and debugging tools for working with Ruby applications. Availab
 
 **Image:** `ghcr.io/c-gerke/k8s-debug-pods/ruby-3.3:latest`
 
-**Ruby Version:** 3.3.10
+**Ruby Version:** 3.3.x
 
 **Installed Tools:**
-- `ruby` - Ruby interpreter (3.3.10)
+- `ruby` - Ruby interpreter (3.3.x)
 - `irb` - Interactive Ruby shell (1.13.1)
 - `gem` - Ruby package manager (3.5.22)
 - `bundler` - Ruby dependency manager (2.5.22)
@@ -587,7 +589,7 @@ Ruby development and debugging tools for working with Ruby applications. Availab
 
 **Usage:**
 ```bash
-kubectl run ruby-3.3 --rm -it \
+kubectl run ruby-3-3 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/ruby-3.3:latest \
   --restart=Never \
   -- /bin/bash
@@ -595,23 +597,23 @@ kubectl run ruby-3.3 --rm -it \
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/ruby-3.3.yml
-kubectl exec -it ruby-3.3-pod -- /bin/bash
+kubectl apply -f pods/ruby/3.3.yml
+kubectl exec -it ruby-debug-3.3-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto ruby-3.3
+./bin/deploy-debug-pod --auto ruby/3.3
 ```
 
 #### ruby-3.4
 
 **Image:** `ghcr.io/c-gerke/k8s-debug-pods/ruby-3.4:latest`
 
-**Ruby Version:** 3.4.7
+**Ruby Version:** 3.4.x
 
 **Installed Tools:**
-- `ruby` - Ruby interpreter (3.4.7)
+- `ruby` - Ruby interpreter (3.4.x)
 - `irb` - Interactive Ruby shell (1.14.3)
 - `gem` - Ruby package manager (3.6.9)
 - `bundler` - Ruby dependency manager (2.6.9)
@@ -623,7 +625,7 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run ruby-3.4 --rm -it \
+kubectl run ruby-3-4 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/ruby-3.4:latest \
   --restart=Never \
   -- /bin/bash
@@ -631,13 +633,13 @@ kubectl run ruby-3.4 --rm -it \
 
 Or apply the pod manifest directly:
 ```bash
-kubectl apply -f pods/ruby-3.4.yml
-kubectl exec -it ruby-3.4-pod -- /bin/bash
+kubectl apply -f pods/ruby/3.4.yml
+kubectl exec -it ruby-debug-3.4-pod -- /bin/bash
 ```
 
 Or using the deployment script:
 ```bash
-./bin/deploy-debug-pod --auto ruby-3.4
+./bin/deploy-debug-pod --auto ruby/3.4
 ```
 
 #### ruby-4.0
@@ -659,7 +661,7 @@ Or using the deployment script:
 
 **Usage:**
 ```bash
-kubectl run ruby-4.0 --rm -it \
+kubectl run ruby-4-0 --rm -it \
   --image=ghcr.io/c-gerke/k8s-debug-pods/ruby-4.0:latest \
   --restart=Never \
   -- /bin/bash
@@ -668,7 +670,7 @@ kubectl run ruby-4.0 --rm -it \
 Or apply the pod manifest directly:
 ```bash
 kubectl apply -f pods/ruby/4.0.yml
-kubectl exec -it ruby-4.0-pod -- /bin/bash
+kubectl exec -it ruby-debug-4.0-pod -- /bin/bash
 ```
 
 Or using the deployment script:
